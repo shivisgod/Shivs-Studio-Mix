@@ -1,3 +1,20 @@
+
+def run_self_healing_ffmpeg(cmd_tier1, in_path, out_path, codec_args):
+    import subprocess, os
+    res = subprocess.run(cmd_tier1, capture_output=True, text=True)
+    if res.returncode == 0 and os.path.exists(out_path) and os.path.getsize(out_path) > 1024:
+        return res
+    if os.path.exists(out_path):
+        os.remove(out_path)
+    t2_af = "aresample=async=1:first_pts=0,aformat=sample_fmts=fltp:channel_layouts=stereo,stereotools=mlev=1.12:slev=1.42:phase=10,extrastereo=m=1.65,alimiter=limit=0.97"
+    res2 = subprocess.run(["ffmpeg", "-y", "-err_detect", "ignore_err", "-i", in_path, "-map", "0:a:0", "-vn", "-af", t2_af] + codec_args + [out_path], capture_output=True, text=True)
+    if res2.returncode == 0 and os.path.exists(out_path) and os.path.getsize(out_path) > 1024:
+        return res2
+    if os.path.exists(out_path):
+        os.remove(out_path)
+    t3_af = "aresample=48000:async=1:min_comp=0.001:max_soft_comp=100000000,aformat=sample_fmts=fltp:channel_layouts=stereo,alimiter=limit=0.97"
+    return subprocess.run(["ffmpeg", "-y", "-fflags", "+discardcorrupt+genpts", "-err_detect", "ignore_err", "-i", in_path, "-map", "0:a:0", "-vn", "-af", t3_af] + codec_args + [out_path], capture_output=True, text=True)
+
 #!/usr/bin/env python3
 """
 Shiv's Studio Mix v5.5 - Official Desktop PC / Computer Application
@@ -90,7 +107,7 @@ class ShivsStudioDesktopApp(tk.Tk):
                 if "Hybrid" in eng else "extrastereo=m=1.65,aecho=0.95:0.90:14|26|42:0.18|0.12|0.06,"
             )
             af = (
-                f"aformat=sample_fmts=fltp:channel_layouts=stereo,asplit=2[b][s];"
+                f"aresample=async=1:first_pts=0,aformat=sample_fmts=fltp:channel_layouts=stereo,asplit=2[b][s];"
                 f"[b]lowpass=f=105,lowpass=f=105[bass];"
                 f"[s]highpass=f=105,highpass=f=105,apulsator=mode=sine:hz={hz:.3f}:amount=0.72:width=1.0:offset_l=0.0:offset_r=0.5,{core}volume=1.14[stage];"
                 f"[bass][stage]amix=inputs=2:weights=1 1:normalize=0,alimiter=level_in=1.02:limit=0.96:attack=5:release=60,"
