@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pyinstaller
-      - run: pyinstaller --onefile --windowed --name "ShivsStudioMix_PC_v5.5" ShivsStudioMix_Desktop.py
+      - run: pyinstaller --onefile --windowed --name "ShivsStudioMix_PC_v6.0" ShivsStudioMix_Desktop.py
       - uses: actions/upload-artifact@v4
         with:
           name: ShivsStudioMix_PC_Windows_EXE

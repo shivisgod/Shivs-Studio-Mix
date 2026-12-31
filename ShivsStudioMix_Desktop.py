@@ -17,7 +17,7 @@ def run_self_healing_ffmpeg(cmd_tier1, in_path, out_path, codec_args):
 
 #!/usr/bin/env python3
 """
-Shiv's Studio Mix v5.5 - Official Desktop PC / Computer Application
+Shiv's Studio Mix v6.0 - Official Desktop PC / Computer Application
 Architect & Lead Developer: Mr. Shiv Kumar Verma
 Engines: Exact Termux FFmpeg | Dolby Atmos HRTF 3D | Hybrid Golden-Ratio 12-Tap 64-Bit SoXR
 """
@@ -25,7 +25,7 @@ import os, json, threading, subprocess, urllib.request
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 
-VERSION = "5.5"
+VERSION = "6.0"
 REPO_API = "https://github.com"
 
 class ShivsStudioDesktopApp(tk.Tk):
@@ -143,7 +143,7 @@ class ShivsStudioDesktopApp(tk.Tk):
             "Architect & Lead Developer: Mr. Shiv Kumar Verma\n"
             "Made For: All Audiophiles, Gamers & Creators\n\n"
             "Developer Log:\n"
-            "• v5.5: Hybrid FFmpeg + Dolby HRTF 3D Matrix, Direct GitHub Auto-Updater, 64-bit SoXR Mastering.\n"
+            "• v6.0: Hybrid FFmpeg + Dolby HRTF 3D Matrix, Direct GitHub Auto-Updater, 64-bit SoXR Mastering.\n"
             "• Upcoming v6.0: AI 4-Stem Vocal/Instrument Separation & Cloud Preset Sync."
         )
 
